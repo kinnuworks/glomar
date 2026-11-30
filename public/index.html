@@ -15,8 +15,17 @@
 
 <script>(function(){var q=new URLSearchParams(location.search).get("p");if(q){q=q.trim().replace(/^\/+/,"");location.replace("/"+encodeURI(q||"a-record-that-does-not-exist"));}})();</script>
 <h1>Glomar</h1>
-<p>The 404 that won't confirm.</p>
-<p>This site is a records terminal from 1975. Ask it for any page that doesn't exist and it answers the way a government records office famously answered in 1975: it can neither confirm nor deny that the record ever existed. Then, off the record, it tells you where you probably meant to go.</p>
+<p class="tag">The 404 that won't confirm.</p>
+<section class="terminal" aria-labelledby="demo-h">
+  <h2 id="demo-h" class="label">FOIA REQUEST F-1975-0404 · RE: <span class="path">/the-page-you-lost</span></h2>
+  <div class="out" id="demo">
+    <p>THE AGENCY CAN NEITHER CONFIRM NOR DENY THE EXISTENCE OR NONEXISTENCE OF RECORDS RESPONSIVE TO YOUR REQUEST.</p>
+    <p class="dim">OFF THE RECORD: <span class="redact-static">YOU PROBABLY WANTED THE HOME PAGE.</span> WE NEVER SAID THIS.</p>
+  </div>
+  <p><a class="key big" id="go" href="/files/1947/roswell-weather-balloon.pdf">Go somewhere that doesn't exist</a></p>
+</section>
+<p>This site is a records terminal from 1975. Ask it for any page that doesn't exist and it answers the way a records office famously answered a request in 1975: it can neither confirm nor deny that the record ever existed. Then, off the record, it tells you where you probably meant to go. Every one of those answers comes with a real <strong>HTTP 404</strong>.</p>
+<script>(function(){var p=["/files/1947/roswell-weather-balloon.pdf","/minutes/meeting-that-never-happened","/agents/jones/real-name","/budget/2026/line-item-redacted","/the-moon-landing-tapes","/drawer/7/folder/3/page/404","/recrods","/classified/sandwich-order"];var a=document.getElementById("go");a.href=p[Math.floor(Math.random()*p.length)];})();</script>
 <form class="plain" action="/records" onsubmit="event.preventDefault();var v=this.q.value.trim().replace(/^\/+/,'');location.href='/'+encodeURI(v||'a-record-that-does-not-exist');">
   <label for="q">Ask about a record (type any path, real or not):</label>
   <p><input id="q" name="q" class="key" style="width:100%;margin-top:8px" placeholder="/the-page-you-lost" autocomplete="off"></p>
