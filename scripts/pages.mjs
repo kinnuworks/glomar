@@ -27,7 +27,7 @@ ${body}
 
 const pages = {
   "index.html": shell("Terminal home", `
-<script>(function(){var q=new URLSearchParams(location.search).get("p");if(q){q=q.trim().replace(/^\/+/,"");location.replace("/"+encodeURI(q||"a-record-that-does-not-exist"));}})();</script>
+<script>(function(){var q=new URLSearchParams(location.search).get("p");if(q){q=q.trim().replace(/^\\/+/,"");location.replace("/"+encodeURI(q||"a-record-that-does-not-exist"));}})();</script>
 <h1>Glomar</h1>
 <p>The 404 that won't confirm.</p>
 <p>This site is a records terminal from 1975. Ask it for any page that doesn't exist and it answers the way a government records office famously answered in 1975: it can neither confirm nor deny that the record ever existed. Then, off the record, it tells you where you probably meant to go.</p>
