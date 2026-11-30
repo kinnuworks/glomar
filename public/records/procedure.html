@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How this terminal answers · Glomar</title>
+<meta name="description" content="Glomar: a 404 page that can neither confirm nor deny your page ever existed.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="crt page">
+<header class="bar"><span>GLOMAR RECORDS TERMINAL · MOD 75</span><a href="/">HOME</a></header>
+<main>
+
+<h1>How this terminal answers</h1>
+<ul>
+<li>Every address that isn't one of the acknowledged records gets a real HTTP 404 from the server, with the terminal's statement in the page and in an <code>X-Glomar-Statement</code> response header.</li>
+<li>The statement is written from what you typed: how deep the path goes, any year in it, any file extension, and whether it looks like an automated probe. The same address always gets the same statement.</li>
+<li>Request declassification and a memo is released: the record you most likely meant, found by comparing your address with every acknowledged record, letter by letter, allowing for swapped letters. If nothing is close, the memo says so.</li>
+<li>Ask about the same address again and the operator notices.</li>
+<li>curl gets a plain-text statement. A client that asks for JSON gets an RFC 9457 problem document.</li>
+</ul>
+<p>Keys: [F] file the request, [D] request declassification, [H] home, [B] back, [R] records index. Sound is off until you turn it on.</p>
+
+</main>
+<footer class="foot"><p><a href="/">Home</a> · <a href="/records">Records index</a> · <a href="/colophon">Colophon</a></p></footer>
+</div>
+</body>
+</html>

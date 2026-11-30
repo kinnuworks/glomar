@@ -1,0 +1,105 @@
+// The terminal's behaviour on the 404 page. Everything here is optional:
+// the page already says what broke and how to leave without it.
+(() => {
+  const data = JSON.parse(document.getElementById("glomar-data").textContent);
+  const out = document.getElementById("out");
+  const fileBtn = document.getElementById("file");
+  const declBtn = document.getElementById("declassify");
+  const leak = document.getElementById("leak");
+  const muteBtn = document.getElementById("mute");
+  const backBtn = document.getElementById("back");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Back works even in a fresh tab: with no history, it goes home.
+  backBtn.addEventListener("click", () => {
+    if (history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin) history.back();
+    else location.href = "/";
+  });
+
+  // How many times this browser has asked about this path. Storage can be blocked; that's fine.
+  let visits = 1;
+  try {
+    const key = "glomar:" + data.path;
+    visits = (parseInt(localStorage.getItem(key) || "0", 10) || 0) + 1;
+    localStorage.setItem(key, String(visits));
+  } catch {}
+  const escalation = visits === 2
+    ? "NOTE: YOU HAVE ASKED ABOUT THIS RECORD BEFORE. THE ANSWER HAS NOT CHANGED."
+    : visits >= 3
+      ? `NOTE: THIS IS REQUEST NUMBER ${visits} FROM THIS TERMINAL ABOUT THIS RECORD. THE OPERATOR IS SWEATING. HE WOULD LIKE YOU TO KNOW THAT HE IS NOT SWEATING.`
+      : null;
+
+  // Sound: off until the visitor turns it on. Short teletype clicks from Web Audio.
+  let ctx = null, soundOn = false;
+  muteBtn.addEventListener("click", () => {
+    soundOn = !soundOn;
+    muteBtn.setAttribute("aria-pressed", String(!soundOn));
+    muteBtn.textContent = soundOn ? "SOUND: ON" : "SOUND: OFF";
+    muteBtn.title = soundOn ? "Sound is on. Press to mute." : "Sound is off. Press to turn on teletype sound.";
+    if (soundOn && !ctx) { try { ctx = new AudioContext(); } catch { soundOn = false; } }
+  });
+  function click() {
+    if (!soundOn || !ctx) return;
+    const t = ctx.currentTime, len = 0.018;
+    const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * len), ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length) ** 3;
+    const src = ctx.createBufferSource(), g = ctx.createGain();
+    g.gain.value = 0.25; src.buffer = buf; src.connect(g).connect(ctx.destination); src.start(t);
+  }
+
+  // Print lines like a teletype; with reduced motion, print them at once.
+  function type(lines, done) {
+    if (reduced) {
+      for (const l of lines) { const p = document.createElement("p"); p.textContent = l; out.appendChild(p); }
+      done && done(); return;
+    }
+    let i = 0;
+    const next = () => {
+      if (i >= lines.length) return done && done();
+      const p = document.createElement("p"); out.appendChild(p);
+      const text = lines[i++]; let j = 0;
+      const tick = () => {
+        p.textContent = text.slice(0, ++j);
+        if (j % 3 === 0) click();
+        if (j < text.length) setTimeout(tick, 14); else setTimeout(next, 260);
+      };
+      tick();
+    };
+    next();
+  }
+
+  let filed = false;
+  function file() {
+    if (filed) return; filed = true;
+    fileBtn.disabled = true;
+    const lines = [`RE: FOIA REQUEST ${data.caseNo}`, ...data.lines];
+    if (escalation) lines.push(escalation);
+    type(lines, () => { declBtn.disabled = false; declBtn.focus(); });
+  }
+
+  let opened = false;
+  function declassify() {
+    if (!filed || opened) return; opened = true;
+    declBtn.disabled = true;
+    type(["DECLASSIFICATION REQUEST RECEIVED.", "REVIEW COMPLETE. ONE MEMO RELEASED WITH REDACTIONS LIFTED."], () => {
+      leak.hidden = false;
+      requestAnimationFrame(() => leak.classList.add("lifted"));
+      const a = leak.querySelector("a"); if (a) a.focus();
+    });
+  }
+
+  fileBtn.addEventListener("click", file);
+  declBtn.addEventListener("click", declassify);
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea") return;
+    const k = e.key.toLowerCase();
+    if (k === "f") file();
+    else if (k === "d") declassify();
+    else if (k === "h") location.href = "/";
+    else if (k === "b") backBtn.click();
+    else if (k === "r") location.href = "/records";
+  });
+})();

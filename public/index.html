@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal home · Glomar</title>
+<meta name="description" content="Glomar: a 404 page that can neither confirm nor deny your page ever existed.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="crt page">
+<header class="bar"><span>GLOMAR RECORDS TERMINAL · MOD 75</span><a href="/">HOME</a></header>
+<main>
+
+<h1>Glomar</h1>
+<p>The 404 that won't confirm.</p>
+<p>This site is a records terminal from 1975. Ask it for any page that doesn't exist and it answers the way a government records office famously answered in 1975: it can neither confirm nor deny that the record ever existed. Then, off the record, it tells you where you probably meant to go.</p>
+<form class="plain" action="/records" onsubmit="event.preventDefault();var v=this.q.value.trim().replace(/^\/+/,'');location.href='/'+encodeURI(v||'a-record-that-does-not-exist');">
+  <label for="q">Ask about a record (type any path, real or not):</label>
+  <p><input id="q" name="q" class="key" style="width:100%;margin-top:8px" placeholder="/the-page-you-lost" autocomplete="off"></p>
+  <button class="key" type="submit">[ENTER] Request the record</button>
+</form>
+<p>Try one: <a href="/the-moon-landing-tapes">/the-moon-landing-tapes</a>, <a href="/recrods">/recrods</a>, <a href="/deep/lost/page">/deep/lost/page</a>, <a href="/.env">/.env</a>.</p>
+<p>Every one of those returns a real <strong>HTTP 404</strong>. Open DevTools, Network, and look.</p>
+
+</main>
+<footer class="foot"><p><a href="/">Home</a> · <a href="/records">Records index</a> · <a href="/colophon">Colophon</a></p></footer>
+</div>
+</body>
+</html>
