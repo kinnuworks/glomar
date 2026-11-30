@@ -75,6 +75,11 @@ const pages = {
 </ul>
 <p>Keys: [F] file the request, [D] request declassification, [H] home, [B] back, [R] records index. Sound is off until you turn it on.</p>
 `),
+  "offline.html": shell("Offline", `
+<h1>No connection, and no comment</h1>
+<p>The network is down, so this terminal can't check whether that page exists. It wouldn't have told you anyway.</p>
+<p>What still works offline: <a href="/">Home</a> and the <a href="/records">records index</a>, if you've visited them before.</p>
+`),
   "colophon.html": shell("Colophon, credits and AI disclosure", `
 <h1>Colophon</h1>
 <p>Built solo for the 404 Hackathon by haX.baby, in the Old Computer world, between 29 November 17:17 IST and 30 November 17:17 IST, 2026.</p>

@@ -81,6 +81,11 @@ function page({ path, shown, lines, leak, conf, caseNo }) {
   <section class="plain" aria-labelledby="h">
     <h1 id="h">404: page not found</h1>
     <p>Nothing on this site lives at <code class="path">${esc(shown)}</code>. The link may be mistyped, or the page may never have existed. Below, a records terminal from 1975 answers your request the way that agency would have.</p>
+    <details class="langs">
+      <summary>Not in English? हिन्दी · Español</summary>
+      <p lang="hi">यह पेज इस साइट पर नहीं है। हो सकता है लिंक गलत टाइप हुआ हो, या यह पेज कभी था ही नहीं। होम पर जाने के लिए H दबाएँ, या नीचे दिए बटन इस्तेमाल करें।</p>
+      <p lang="es">Esta página no existe en este sitio. Puede que el enlace esté mal escrito o que la página nunca haya existido. Pulsa H para volver al inicio o usa los botones de abajo.</p>
+    </details>
     <nav id="escape" class="escape" aria-label="Ways out">
       <a class="key" href="/">[H] Home</a>
       <button type="button" class="key" id="back">[B] Back</button>
@@ -120,6 +125,7 @@ function page({ path, shown, lines, leak, conf, caseNo }) {
 </div>
 <script id="glomar-data" type="application/json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
 <script src="/terminal.js" defer></script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});</script>
 </body>
 </html>`;
 }

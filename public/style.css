@@ -46,3 +46,6 @@ blockquote{border-left:3px solid var(--ok);margin:12px 0;padding:4px 12px;color:
 .ask input{flex:1 1 220px;text-transform:none}
 .doors{font-size:14px;color:var(--dim)}
 .clearance{border:2px solid var(--ok);color:var(--ok);padding:12px;margin-top:12px}
+.langs{margin-top:12px}
+.langs summary{cursor:pointer;color:var(--ok)}
+.langs p{margin-top:8px}

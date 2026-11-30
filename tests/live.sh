@@ -5,7 +5,7 @@ set -euo pipefail
 U="${GLOMAR_URL:-https://hax-baby-404.vercel.app}"
 fail=0
 expect() { local code; code=$(curl -s -o /dev/null -w "%{http_code}" -A "Mozilla/5.0" -H "Accept: text/html" "$U$2"); if [ "$code" != "$1" ]; then echo "FAIL $2: got $code, want $1"; fail=1; else echo "ok   $1 $2"; fi; }
-for p in / /records /records/glomar-explorer /records/rfc-9110 /records/procedure /colophon /style.css /terminal.js /favicon.svg; do expect 200 "$p"; done
+for p in / /records /records/glomar-explorer /records/rfc-9110 /records/procedure /colophon /style.css /terminal.js /favicon.svg /sw.js /offline; do expect 200 "$p"; done
 for p in /ghost /this-does-not-exist /deep/lost/page /a/b/c /recrods /.env /wp-login.php "/caf%C3%A9" "/%3Cscript%3E" /index.php /records/nope; do expect 404 "$p"; done
 html=$(curl -s -A "Mozilla/5.0" -H "Accept: text/html" "$U/deep/lost/page")
 echo "$html" | grep -q "404: page not found" || { echo "FAIL nested 404 page content"; fail=1; }
