@@ -49,3 +49,4 @@ blockquote{border-left:3px solid var(--ok);margin:12px 0;padding:4px 12px;color:
 .langs{margin-top:12px}
 .langs summary{cursor:pointer;color:var(--ok)}
 .langs p{margin-top:8px}
+.hint{align-self:center;font-size:14px}

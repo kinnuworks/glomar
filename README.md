@@ -2,6 +2,8 @@
 
 **The 404 that won't confirm.** A records terminal from 1975 that can neither confirm nor deny your page ever existed, then tells you, off the record, where you meant to go.
 
+One small serverless function answers every missing path with a real HTTP 404 and writes the terminal's statement from the path itself, by plain rules (no AI at runtime). A plain "Did you mean..." link and Home, Back and Records sit at the top for anyone who doesn't want to play.
+
 Live: **https://hax-baby-404.vercel.app** · try a page that doesn't exist: https://hax-baby-404.vercel.app/this-does-not-exist
 
 ## Try it in 30 seconds
@@ -10,7 +12,8 @@ Live: **https://hax-baby-404.vercel.app** · try a page that doesn't exist: http
 2. Open DevTools, Network, filter by Doc: the document status is **404**, and the response headers carry `X-Glomar-Statement`.
 3. Press **F** to file the request. The terminal prints a statement written from the path you typed.
 4. Press **D** to request declassification. A memo comes out with its redactions lifting: the page you probably meant.
-5. Leave any time with **H** (home), **B** (back, which goes home in a fresh tab) or **R** (records index). Reload the same path twice more and the operator starts to notice.
+5. Leave any time with **H** (home), **B** (back; in a fresh tab with no history it takes you home) or **R** (records index).
+6. Reload the same path two more times: the operator's statement changes each time.
 
 Or from a terminal:
 

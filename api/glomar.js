@@ -102,7 +102,8 @@ function page({ path, shown, lines, leak, conf, caseNo }) {
     </div>
     <div class="actions">
       <button type="button" class="key big" id="file">[F] File the request</button>
-      <button type="button" class="key big" id="declassify" disabled>[D] Request declassification</button>
+      <button type="button" class="key big" id="declassify" disabled aria-describedby="dhint">[D] Request declassification</button>
+      <span id="dhint" class="dim hint">File the request first.</span>
     </div>
     <div id="leak" class="leak" hidden>
       <p class="dim">MEMO · OFF THE RECORD · NOT FOR ATTRIBUTION</p>

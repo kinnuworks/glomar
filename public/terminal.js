@@ -75,7 +75,7 @@
     fileBtn.disabled = true;
     const lines = [`RE: FOIA REQUEST ${data.caseNo}`, ...data.lines];
     if (escalation) lines.push(escalation);
-    type(lines, () => { declBtn.disabled = false; declBtn.focus(); });
+    type(lines, () => { declBtn.disabled = false; const h = document.getElementById("dhint"); if (h) h.textContent = "Now you may ask."; declBtn.focus(); });
   }
 
   let opened = false;
