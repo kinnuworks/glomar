@@ -84,3 +84,5 @@ AI tools were used, as the rules ask us to list:
 No third-party code, fonts, images or audio. The teletype clicks are generated in the browser with the Web Audio API. Quotations come from the sources linked above and on the site's records pages.
 
 Built solo for the [404 Hackathon by haX.baby](https://hax.baby/hack404), 29 to 30 November 2026.
+
+Timeline, for the record: the only commit before kickoff (13a232a, 27 November) is `evidence/EVAL_PLAN.md`, the evaluation plan, committed on purpose before any code or result existed so the back-test's question, data, split and baseline couldn't be bent afterwards. The rules allow planning before 17:17 IST. Every line of the site's code and design was written after the problem statement was released.
