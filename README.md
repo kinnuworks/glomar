@@ -23,6 +23,16 @@ curl -i https://hax-baby-404.vercel.app/recrods
 curl -H "Accept: application/json" https://hax-baby-404.vercel.app/recrods
 ```
 
+## What we checked (30 November 2026)
+
+- **Status codes, live:** `bash tests/live.sh` sends shallow, nested, encoded and probe paths (`/ghost`, `/deep/lost/page`, `/a/b/c`, `/caf%C3%A9`, `/.env`, `/wp-login.php`...) to the live site and expects **404** for every one, **200** for every real page and asset, **410** for `/records/shredded` and **451** with `Link: rel="blocked-by"` for `/records/withheld`. All pass.
+- **Unit tests:** `npm test`: the matcher, the statement writer, and a test that every inline script on the site parses. 7 of 7 pass.
+- **Browser:** no console errors on the 404 page in Chrome; the document status in DevTools reads 404; the skip link is the first Tab stop; every action works from the keyboard (F, D, H, B, R) and from buttons; the shortcuts can be switched off.
+- **Phone and laptop:** Lighthouse on the 404 page's exact HTML (Lighthouse refuses to score a page that returns 404, so we served the same HTML locally): performance 100, accessibility 100, best practices 100 on its mobile profile, and accessibility 100 at 360 px wide.
+- **Reduced motion:** with `prefers-reduced-motion`, the teletype prints at once, the redaction bars don't animate and the scanlines are off.
+- **Fresh tab:** Back goes home when there is no history to go back to.
+- **Security:** the typed path is escaped everywhere it is shown; the response header strips anything outside printable ASCII.
+
 ## Why "Glomar"
 
 The HTTP standard says a 404 means the server did not find the page "or is not willing to disclose that one exists", and that a 404 "does not indicate whether this lack of representation is temporary or permanent" ([RFC 9110, 15.5.5](https://www.rfc-editor.org/rfc/rfc9110#section-15.5.5)). A 404 never has to say whether your page was deleted, moved, never written or hidden.

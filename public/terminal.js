@@ -23,11 +23,16 @@
     visits = (parseInt(localStorage.getItem(key) || "0", 10) || 0) + 1;
     localStorage.setItem(key, String(visits));
   } catch {}
-  const escalation = visits === 2
-    ? "NOTE: YOU HAVE ASKED ABOUT THIS RECORD BEFORE. THE ANSWER HAS NOT CHANGED."
-    : visits >= 3
-      ? `NOTE: THIS IS REQUEST NUMBER ${visits} FROM THIS TERMINAL ABOUT THIS RECORD. THE OPERATOR IS SWEATING. HE WOULD LIKE YOU TO KNOW THAT HE IS NOT SWEATING.`
-      : null;
+  // Each return to the same missing path gets a different turn from the operator.
+  const ESCALATION = [
+    null,
+    "NOTE: YOU HAVE ASKED ABOUT THIS RECORD BEFORE. THE ANSWER HAS NOT CHANGED. THE OPERATOR WOULD LIKE THAT NOTED.",
+    "NOTE: THIRD REQUEST. THE OPERATOR IS SWEATING AND HAS LEFT A MEMO ON THE DESK, ALREADY DECLASSIFIED. HE DID NOT LEAVE IT FOR YOU. IT IS JUST THERE.",
+    "NOTE: FOURTH REQUEST. THE OPERATOR HAS GONE TO LUNCH. THE TERMINAL IS ANSWERING ON ITS OWN AND IT IS NOT SURE IT IS ALLOWED TO.",
+  ];
+  const escalation = visits < ESCALATION.length ? ESCALATION[visits - 1]
+    : `NOTE: REQUEST NUMBER ${visits}. THIS TERMINAL NOW KNOWS YOU BY CASE NUMBER. YOU KNOW THE WAY HOME. IT IS STILL AT THE TOP OF THE PAGE.`;
+  const leakEarly = visits >= 3;
 
   // Sound: off until the visitor turns it on. Short teletype clicks from Web Audio.
   let ctx = null, soundOn = false;
@@ -79,7 +84,7 @@
     fileBtn.disabled = true;
     const lines = [`RE: FOIA REQUEST ${data.caseNo}`, ...data.lines];
     if (escalation) lines.push(escalation);
-    type(lines, () => { declBtn.disabled = false; const h = document.getElementById("dhint"); if (h) h.textContent = "Now you may ask."; declBtn.focus(); });
+    type(lines, () => { if (leakEarly) { opened = true; declBtn.disabled = true; leak.hidden = false; requestAnimationFrame(() => leak.classList.add("lifted")); return; } declBtn.disabled = false; const h = document.getElementById("dhint"); if (h) h.textContent = "Now you may ask."; declBtn.focus(); });
   }
 
   let opened = false;
