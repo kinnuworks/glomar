@@ -75,7 +75,10 @@ function page({ path, shown, lines, leak, conf, caseNo }) {
 <div class="crt">
 <header class="bar">
   <span>GLOMAR RECORDS TERMINAL · MOD 75</span>
-  <button type="button" id="mute" class="key" aria-pressed="true" title="Sound is off. Press to turn on teletype sound.">SOUND: OFF</button>
+  <span class="toggles">
+    <button type="button" id="keys" class="key" aria-pressed="true">SHORTCUTS: ON</button>
+    <button type="button" id="mute" class="key" aria-pressed="false">SOUND: OFF</button>
+  </span>
 </header>
 <main>
   <section class="plain" aria-labelledby="h">
@@ -96,7 +99,8 @@ function page({ path, shown, lines, leak, conf, caseNo }) {
 
   <section class="terminal" aria-labelledby="t">
     <h2 id="t" class="label">FOIA REQUEST ${esc(caseNo)} · RE: <span class="path">${esc(shown)}</span></h2>
-    <div id="out" class="out" aria-live="polite">
+    <div id="sr" class="sr-only" aria-live="polite"></div>
+    <div id="out" class="out" aria-hidden="true">
       <p class="dim">REQUEST RECEIVED. RESPONSE ON FILE.</p>
       <noscript>${lines.map((l) => `<p>${esc(l)}</p>`).join("")}</noscript>
     </div>
@@ -106,10 +110,12 @@ function page({ path, shown, lines, leak, conf, caseNo }) {
       <span id="dhint" class="dim hint">File the request first.</span>
     </div>
     <div id="leak" class="leak" hidden>
-      <p class="dim">MEMO · OFF THE RECORD · NOT FOR ATTRIBUTION</p>
+      <p class="dim">MEMO · DECLASSIFIED IN PART · CASE ${esc(caseNo)}</p>
+      <p>Subject: <code>${esc(shown)}</code>. Finding: <span class="redact">no such record exists on this system, and none ever did.</span> Reason this could not be said earlier: <span class="redact">a 404 is allowed to keep that to itself (RFC 9110, 15.5.5).</span></p>
       ${leak
-        ? `<p>Between us: you were probably looking for <a href="${esc(leak.path)}"><span class="redact">${esc(leak.title)}</span> <code class="redact">${esc(leak.path)}</code></a>. <span class="dim">(${conf}% match. We never said this.)</span></p>`
-        : `<p>Between us: nothing we keep looks like <code>${esc(shown)}</code>. <span class="redact">Try the records index, or go home.</span></p>`}
+        ? `<p>Off the record: <a href="${esc(leak.path)}"><span class="redact">the file you wanted is ${esc(leak.title)}</span> <code class="redact">${esc(leak.path)}</code></a> <span class="dim">(${conf}% match)</span>.</p>`
+        : `<p>Off the record: <span class="redact">nothing we keep resembles it. The records index is the closest thing to a map.</span></p>`}
+      <p class="dim">Further access requires the operation's codename. Hint: the ship's mission was named after a set of islands. <span class="redact">A _ O R _ A N</span></p>
     </div>
   </section>
 </main>

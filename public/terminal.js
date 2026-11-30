@@ -33,9 +33,8 @@
   let ctx = null, soundOn = false;
   muteBtn.addEventListener("click", () => {
     soundOn = !soundOn;
-    muteBtn.setAttribute("aria-pressed", String(!soundOn));
+    muteBtn.setAttribute("aria-pressed", String(soundOn));
     muteBtn.textContent = soundOn ? "SOUND: ON" : "SOUND: OFF";
-    muteBtn.title = soundOn ? "Sound is on. Press to mute." : "Sound is off. Press to turn on teletype sound.";
     if (soundOn && !ctx) { try { ctx = new AudioContext(); } catch { soundOn = false; } }
   });
   function click() {
@@ -48,8 +47,13 @@
     g.gain.value = 0.25; src.buffer = buf; src.connect(g).connect(ctx.destination); src.start(t);
   }
 
+  // Screen readers get each finished line once, not a stream of characters.
+  const sr = document.getElementById("sr");
+  const say = (l) => { const p = document.createElement("p"); p.textContent = l; sr.appendChild(p); };
+
   // Print lines like a teletype; with reduced motion, print them at once.
   function type(lines, done) {
+    lines.forEach(say);
     if (reduced) {
       for (const l of lines) { const p = document.createElement("p"); p.textContent = l; out.appendChild(p); }
       done && done(); return;
@@ -89,9 +93,19 @@
     });
   }
 
+  // Single-key shortcuts can be switched off (WCAG 2.1.4), and the choice is remembered.
+  const keysBtn = document.getElementById("keys");
+  let keysOn = true;
+  try { keysOn = localStorage.getItem("glomar:keys") !== "off"; } catch {}
+  const showKeys = () => { keysBtn.setAttribute("aria-pressed", String(keysOn)); keysBtn.textContent = keysOn ? "SHORTCUTS: ON" : "SHORTCUTS: OFF"; };
+  showKeys();
+  keysBtn.addEventListener("click", () => { keysOn = !keysOn; try { localStorage.setItem("glomar:keys", keysOn ? "on" : "off"); } catch {} showKeys(); });
+
   // A secret for the curious: type the operation's codename anywhere on the page.
   const CODE = "azorian"; let typed = "";
+  let cleared = false;
   function clearance() {
+    if (cleared) return; cleared = true;
     const box = document.createElement("div");
     box.className = "clearance"; box.setAttribute("role", "status");
     box.innerHTML = "<p>CLEARANCE ACCEPTED: AZORIAN.</p><p>Off the record and on it: we can confirm this page does not exist. We just weren't allowed to say. <a href=\"/records/glomar-explorer\">Read the file on the ship</a>.</p>";
@@ -112,6 +126,7 @@
       // While the visitor is partway through the codename, don't fire the shortcuts.
       for (let n = typed.length; n >= 2; n--) if (CODE.startsWith(typed.slice(-n))) return;
     }
+    if (!keysOn) return;
     if (k === "f") file();
     else if (k === "d") declassify();
     else if (k === "h") location.href = "/";

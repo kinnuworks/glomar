@@ -1,2 +1,3 @@
 .vercel
 evidence/misspellings-*.txt
+.playwright-mcp/
