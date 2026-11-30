@@ -2,7 +2,7 @@
 # The judges' bench test against the live site: missing routes (shallow and nested) must
 # return HTTP 404 with our page; real pages and assets must return 200.
 set -euo pipefail
-U="${GLOMAR_URL:-https://glomar.vercel.app}"
+U="${GLOMAR_URL:-https://hax-baby-404.vercel.app}"
 fail=0
 expect() { local code; code=$(curl -s -o /dev/null -w "%{http_code}" -A "Mozilla/5.0" -H "Accept: text/html" "$U$2"); if [ "$code" != "$1" ]; then echo "FAIL $2: got $code, want $1"; fail=1; else echo "ok   $1 $2"; fi; }
 for p in / /records /records/glomar-explorer /records/rfc-9110 /records/procedure /colophon /style.css /terminal.js /favicon.svg; do expect 200 "$p"; done

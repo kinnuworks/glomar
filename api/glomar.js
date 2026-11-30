@@ -126,7 +126,7 @@ function page({ path, shown, lines, leak, conf, caseNo }) {
 
 function siblingPage(code, res) {
   res.setHeader("Content-Type", "text/html; charset=utf-8");
-  if (code === 451) res.setHeader("Link", '<https://glomar.vercel.app/records/procedure>; rel="blocked-by"; title="The Office of Imaginary Legal Demands (fictional)"');
+  if (code === 451) res.setHeader("Link", '</records/procedure>; rel="blocked-by"; title="The Office of Imaginary Legal Demands (fictional)"');
   const title = code === 410 ? "410: shredded" : "451: withheld";
   const body = code === 410
     ? `<p>This one we can confirm. The record existed, and it was shredded on purpose. The standard says a server should send <strong>410 Gone</strong> when it knows a page is gone for good, and this time we know.</p><p class="dim">THE SHREDDER HAS ASKED NOT TO BE NAMED.</p>`

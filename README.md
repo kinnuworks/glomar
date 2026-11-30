@@ -2,11 +2,11 @@
 
 **The 404 that won't confirm.** A records terminal from 1975 that can neither confirm nor deny your page ever existed, then tells you, off the record, where you meant to go.
 
-Live: **https://glomar.vercel.app** · try a page that doesn't exist: https://glomar.vercel.app/this-does-not-exist
+Live: **https://hax-baby-404.vercel.app** · try a page that doesn't exist: https://hax-baby-404.vercel.app/this-does-not-exist
 
 ## Try it in 30 seconds
 
-1. Open https://glomar.vercel.app/recrods/2019/old-post.php (any made-up path works, shallow or nested).
+1. Open https://hax-baby-404.vercel.app/recrods/2019/old-post.php (any made-up path works, shallow or nested).
 2. Open DevTools, Network, filter by Doc: the document status is **404**, and the response headers carry `X-Glomar-Statement`.
 3. Press **F** to file the request. The terminal prints a statement written from the path you typed.
 4. Press **D** to request declassification. A memo comes out with its redactions lifting: the page you probably meant.
@@ -15,8 +15,8 @@ Live: **https://glomar.vercel.app** · try a page that doesn't exist: https://gl
 Or from a terminal:
 
 ```bash
-curl -i https://glomar.vercel.app/recrods
-curl -H "Accept: application/json" https://glomar.vercel.app/recrods
+curl -i https://hax-baby-404.vercel.app/recrods
+curl -H "Accept: application/json" https://hax-baby-404.vercel.app/recrods
 ```
 
 ## Why "Glomar"
@@ -57,6 +57,18 @@ scripts/pages.mjs    writes the real pages
 tests/               unit tests and the live bench test
 vercel.json          filesystem first, then everything to the 404 handler
 ```
+
+## Evidence
+
+> Evidence, stated plainly: no real users yet; it was built for this hackathon. Instead: a back-test on Wikipedia's list of common misspellings against Apache mod_speling. It reruns from the repo with one command.
+
+> Claim: Glomar's off-the-record guess names the intended page for 2,079 of 2,155 real misspellings.
+> Evidence type: Back-test on public data (Wikipedia "Lists of common misspellings/For machines", revision 1199637275), not real users.
+> Data: https://en.wikipedia.org/wiki/Wikipedia:Lists_of_common_misspellings/For_machines, CC BY-SA 4.0, 4,310 misspellings, held-out half of 2,155, 3,268 candidate pages (one per correct word). Baseline: Apache mod_speling's documented one-edit rule scores 84.4% (95% interval 82.8% to 85.9%) on the same split.
+> Result: 96.5% (95% interval 95.6% to 97.2%).
+> Rerun: `node evidence/backtest.mjs --slice test` at tag `backtest-frozen`. Limits: dictionary words, not real site URLs; the plan, split seed and baseline were committed before the run (evidence/EVAL_PLAN.md); the held-out half was scored once.
+
+Limits in numbers: zero real users; one public list of English misspellings; the result says nothing yet about how often real visitors mistype real URLs on a real site.
 
 ## AI disclosure and credits
 
