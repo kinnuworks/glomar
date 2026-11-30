@@ -113,9 +113,9 @@ function page({ path, shown, lines, leak, conf, caseNo }) {
       <p class="dim">MEMO · DECLASSIFIED IN PART · CASE ${esc(caseNo)}</p>
       <p>Subject: <code>${esc(shown)}</code>. Finding: <span class="redact">no such record exists on this system, and none ever did.</span> Reason this could not be said earlier: <span class="redact">a 404 is allowed to keep that to itself (RFC 9110, 15.5.5).</span></p>
       ${leak
-        ? `<p>Off the record: <a href="${esc(leak.path)}"><span class="redact">the file you wanted is ${esc(leak.title)}</span> <code class="redact">${esc(leak.path)}</code></a> <span class="dim">(${conf}% match)</span>.</p>`
+        ? `<p>Off the record: <a href="${esc(leak.path)}"><span class="redact">the file you wanted is “${esc(leak.title)}”</span>, at <code class="redact">${esc(leak.path)}</code></a> <span class="dim">(${conf}% match)</span>.</p>`
         : `<p>Off the record: <span class="redact">nothing we keep resembles it. The records index is the closest thing to a map.</span></p>`}
-      <p class="dim">Further access requires the operation's codename. Hint: the ship's mission was named after a set of islands. <span class="redact">A _ O R _ A N</span></p>
+      <p class="dim">Further access requires the operation's codename. Hint: it is written in <a href="/records/glomar-explorer">the file on the ship</a>. <span class="redact">A _ O R _ A N</span></p>
     </div>
   </section>
 </main>
