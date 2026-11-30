@@ -14,4 +14,7 @@ curl -s -A "Mozilla/5.0" "$U/%3Cscript%3Ealert(1)%3C%2Fscript%3E" | grep -q "<sc
 curl -sI "$U/ghost" | grep -qi "^x-glomar-statement:" && echo "ok   statement header" || { echo "FAIL statement header"; fail=1; }
 curl -s "$U/recrods" | grep -q "OFF THE RECORD: you probably meant /records" && echo "ok   curl text + guess" || { echo "FAIL curl text"; fail=1; }
 curl -s -H "Accept: application/json" "$U/recrods" | grep -q '"status": 404' && echo "ok   problem+json" || { echo "FAIL json"; fail=1; }
+expect 410 /records/shredded
+expect 451 /records/withheld
+curl -sI "$U/records/withheld" | grep -qi 'rel="blocked-by"' && echo "ok   451 blocked-by" || { echo "FAIL 451 blocked-by"; fail=1; }
 exit $fail

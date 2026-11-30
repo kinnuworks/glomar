@@ -27,6 +27,7 @@ ${body}
 
 const pages = {
   "index.html": shell("Terminal home", `
+<script>(function(){var q=new URLSearchParams(location.search).get("p");if(q){q=q.trim().replace(/^\/+/,"");location.replace("/"+encodeURI(q||"a-record-that-does-not-exist"));}})();</script>
 <h1>Glomar</h1>
 <p>The 404 that won't confirm.</p>
 <p>This site is a records terminal from 1975. Ask it for any page that doesn't exist and it answers the way a government records office famously answered in 1975: it can neither confirm nor deny that the record ever existed. Then, off the record, it tells you where you probably meant to go.</p>
@@ -51,6 +52,7 @@ const pages = {
   "records/glomar-explorer.html": shell("The ship behind the phrase", `
 <h1>The ship behind the phrase</h1>
 <p>In 1975 a journalist asked the CIA, under the Freedom of Information Act, for records about a recovery vessel known as the Hughes Glomar Explorer. The agency answered that it could "neither confirm nor deny" that such records existed.</p>
+<p>The CIA has since told the story of the recovery operation itself, Project AZORIAN (<a href="https://www.cia.gov/stories/story/the-exposing-of-project-azorian">CIA</a>). Some terminals still accept the codename.</p>
 <p>That kind of answer is now called a Glomar response, and courts routinely uphold it when an agency explains why. The CIA still uses the formula: its first tweet, on 6 June 2014, read "We can neither confirm nor deny that this is our first tweet."</p>
 <p>Sources: <a href="https://www.archives.gov/ogis/resources/foia-ombuds-observer/2024-01">National Archives, Office of Government Information Services</a>; <a href="https://text-message.blogs.archives.gov/2024/11/19/neither-confirm-nor-deny-before-the-glomar-explorer/">National Archives, Text Message blog</a>; <a href="https://www.pbs.org/newshour/nation/cia-posts-first-tweet">PBS NewsHour</a>.</p>
 `),

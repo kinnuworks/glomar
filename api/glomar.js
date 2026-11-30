@@ -15,7 +15,11 @@ export default function handler(req, res) {
   const conf = guess ? Math.round(guess.score * 100) : 0;
   const caseNo = caseNumber(path);
 
-  res.statusCode = 404;
+  // Two acknowledged siblings: a record the agency admits it shredded (410), and one
+  // withheld on a (fictional) legal demand (451). Every other missing path is a 404.
+  const sibling = path === "/records/shredded" ? 410 : path === "/records/withheld" ? 451 : 404;
+  res.statusCode = sibling;
+  if (sibling !== 404) return res.end(siblingPage(sibling, res));
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("Vary", "Accept, User-Agent");
   res.setHeader("X-Glomar-Statement", ascii(`We can neither confirm nor deny that ${path.slice(0, 80)} ever existed.`));
@@ -103,6 +107,12 @@ function page({ path, shown, lines, leak, conf, caseNo }) {
     </div>
   </section>
 </main>
+<form class="ask" action="/" method="get" role="search" aria-label="Ask about another record">
+  <label for="ask">Ask about another record:</label>
+  <input id="ask" name="p" class="key" autocomplete="off" placeholder="/records" spellcheck="false">
+  <button class="key" type="submit">Request</button>
+</form>
+<p class="doors">Other answers this terminal is allowed to give: <a href="/records/shredded">410 Gone</a> · <a href="/records/withheld">451 Withheld</a></p>
 <footer class="foot">
   <p>Status sent with this page: <strong>HTTP 404 Not Found</strong>. Check it yourself: open DevTools, Network, Doc. The response headers carry our statement for the record.</p>
   <p><a href="/records/rfc-9110">Why a 404 doesn't have to tell you</a> · <a href="/colophon">Colophon</a></p>
@@ -112,4 +122,14 @@ function page({ path, shown, lines, leak, conf, caseNo }) {
 <script src="/terminal.js" defer></script>
 </body>
 </html>`;
+}
+
+function siblingPage(code, res) {
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  if (code === 451) res.setHeader("Link", '<https://glomar.vercel.app/records/procedure>; rel="blocked-by"; title="The Office of Imaginary Legal Demands (fictional)"');
+  const title = code === 410 ? "410: shredded" : "451: withheld";
+  const body = code === 410
+    ? `<p>This one we can confirm. The record existed, and it was shredded on purpose. The standard says a server should send <strong>410 Gone</strong> when it knows a page is gone for good, and this time we know.</p><p class="dim">THE SHREDDER HAS ASKED NOT TO BE NAMED.</p>`
+    : `<p>This record is withheld because of a legal demand. The demand is fictional, and so is the office that sent it, but the status is real: <strong>451 Unavailable For Legal Reasons</strong>, with a <code>Link: rel="blocked-by"</code> header naming who blocked it, as RFC 7725 asks.</p><p class="dim">THE OPERATOR HAS BEEN ADVISED TO STOP TALKING.</p>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} · Glomar</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml"></head><body><div class="crt page"><header class="bar"><span>GLOMAR RECORDS TERMINAL · MOD 75</span><a href="/">HOME</a></header><main><h1>${title}</h1>${body}<nav class="escape" aria-label="Ways out"><a class="key" href="/">Home</a> <a class="key" href="/records">Records index</a> <a class="key" href="/records/rfc-9110">What the codes mean</a></nav></main><footer class="foot"><p>Status sent with this page: <strong>HTTP ${code}</strong>.</p></footer></div></body></html>`;
 }

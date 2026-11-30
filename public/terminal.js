@@ -89,6 +89,16 @@
     });
   }
 
+  // A secret for the curious: type the operation's codename anywhere on the page.
+  const CODE = "azorian"; let typed = "";
+  function clearance() {
+    const box = document.createElement("div");
+    box.className = "clearance"; box.setAttribute("role", "status");
+    box.innerHTML = "<p>CLEARANCE ACCEPTED: AZORIAN.</p><p>Off the record and on it: we can confirm this page does not exist. We just weren't allowed to say. <a href=\"/records/glomar-explorer\">Read the file on the ship</a>.</p>";
+    out.parentNode.insertBefore(box, out.nextSibling);
+    click(); click();
+  }
+
   fileBtn.addEventListener("click", file);
   declBtn.addEventListener("click", declassify);
   document.addEventListener("keydown", (e) => {
@@ -96,6 +106,12 @@
     const tag = (e.target.tagName || "").toLowerCase();
     if (tag === "input" || tag === "textarea") return;
     const k = e.key.toLowerCase();
+    if (k.length === 1) {
+      typed = (typed + k).slice(-CODE.length);
+      if (typed === CODE) { typed = ""; clearance(); return; }
+      // While the visitor is partway through the codename, don't fire the shortcuts.
+      for (let n = typed.length; n >= 2; n--) if (CODE.startsWith(typed.slice(-n))) return;
+    }
     if (k === "f") file();
     else if (k === "d") declassify();
     else if (k === "h") location.href = "/";
